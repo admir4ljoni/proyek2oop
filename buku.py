@@ -9,11 +9,8 @@ class Buku:
         return f"{self.kode} | {self.judul} | {self.penulis} | {self.tahun}"
 
     @staticmethod
-    def dari_baris(baris):
-        hapus = baris.strip()
-        bagian = hapus.split(" | ")
-        return Buku(bagian[0], bagian[1], bagian[2], int(bagian[3]))
-
+    def dari_row(row):
+        return Buku(row['kode'], row['judul'], row['penulis'], row['tahun'])
 
     
 
