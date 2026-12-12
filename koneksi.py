@@ -1,0 +1,11 @@
+import configparser
+
+class Koneksi:
+    def __init__(self, file_config="config.ini"):
+        cfg = configparser.ConfigParser()
+        cfg.read(file_config)
+        user = cfg["mysql"]["user"]
+        host = cfg["mysql"]["host"]
+        password = cfg["mysql"]["password"]
+        database = cfg["mysql"]["database"]
+        port = int(cfg["mysql"]["port"])
