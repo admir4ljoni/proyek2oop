@@ -11,11 +11,15 @@ class Koneksi:
         database = cfg["mysql"]["database"]
         port = int(cfg["mysql"]["port"])
 
-        self.conn = mysql.connector.connect(
-        host=host,
-        port=port,
-        user=user,
-        password=password,
-        database=database,
-        autocommit=True,
-        )
+        try:
+            self.conn = mysql.connector.connect(
+            host=host,
+            port=port,
+            user=user,
+            password=password,
+            database=database,
+            autocommit=True,
+            )
+        except mysql.connector.Error as e:
+            print(f"Gagal terhubung ke MySQL di {host}:{port} Karena: {e}" )
+            raise SystemExit(1)
